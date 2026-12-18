@@ -11,12 +11,14 @@ from app.routes.platform import router as platform_router
 from app.routes.genre import router as genre_router
 from app.routes.title_genre import router as title_genre_router
 from app.routes.title_platform import router as title_platform_router
+from app.routes.search import router as search_router
 
 app = FastAPI(title="OTT Content Aggregator API")
 app.include_router(platform_router)
 app.include_router(genre_router)
 app.include_router(title_genre_router)
 app.include_router(title_platform_router)
+app.include_router(search_router)
 
 
 
