@@ -1,6 +1,6 @@
-
 from fastapi import FastAPI
 from sqlalchemy import text
+from app.auth.router import router as auth_router
 
 from app.database.connection import engine
 from app.database.base import Base
@@ -17,6 +17,7 @@ app.include_router(platform_router)
 app.include_router(genre_router)
 app.include_router(title_genre_router)
 app.include_router(title_platform_router)
+app.include_router(auth_router)
 
 
 
