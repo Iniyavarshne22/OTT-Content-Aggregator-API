@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Path, status
 from sqlalchemy.orm import Session
 
 from app.database.connection import get_db
@@ -57,7 +57,11 @@ def get_titles(db: Session = Depends(get_db)):
     },
 )
 def get_title(
-    title_id: int,
+    title_id: int = Path(
+        ...,
+        gt=0,
+        description="Unique positive ID of the title",
+    ),
     db: Session = Depends(get_db),
 ):
     title = title_service.get_title(db, title_id)
@@ -83,8 +87,12 @@ def get_title(
     },
 )
 def update_title(
-    title_id: int,
     title: TitleUpdate,
+    title_id: int = Path(
+        ...,
+        gt=0,
+        description="Unique positive ID of the title",
+    ),
     db: Session = Depends(get_db),
 ):
     updated_title = title_service.update_title(db, title_id, title)
@@ -110,9 +118,14 @@ def update_title(
     },
 )
 def delete_title(
-    title_id: int,
+    title_id: int = Path(
+        ...,
+        gt=0,
+        description="Unique positive ID of the title",
+    ),
     db: Session = Depends(get_db),
 ):
+
     deleted = title_service.delete_title(db, title_id)
     if not deleted:
         raise HTTPException(
