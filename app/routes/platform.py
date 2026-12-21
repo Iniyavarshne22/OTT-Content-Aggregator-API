@@ -1,5 +1,4 @@
-
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Path
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
@@ -39,7 +38,7 @@ def get_platforms(db: Session = Depends(get_db)):
 
 @router.get("/{platform_id}", response_model=PlatformResponse)
 def get_platform(
-    platform_id: int,
+    platform_id: int = Path(..., gt=0),
     db: Session = Depends(get_db)
 ):
     platform = platform_service.get_platform(db, platform_id)
@@ -55,8 +54,8 @@ def get_platform(
 
 @router.put("/{platform_id}", response_model=PlatformResponse)
 def update_platform(
-    platform_id: int,
     platform: PlatformCreate,
+    platform_id: int = Path(..., gt=0),
     db: Session = Depends(get_db)
 ):
     try:
@@ -85,7 +84,7 @@ def update_platform(
 
 @router.delete("/{platform_id}")
 def delete_platform(
-    platform_id: int,
+    platform_id: int = Path(..., gt=0),
     db: Session = Depends(get_db)
 ):
     deleted_platform = platform_service.delete_platform(
