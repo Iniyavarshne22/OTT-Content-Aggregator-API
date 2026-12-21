@@ -1,32 +1,43 @@
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from sqlalchemy import text
 
 from app.database.connection import engine
 from app.database.base import Base
 
-# Register all database models
+# Register database models
 from app.models import User, Title, Genre, Platform
+
+# Import API routers
 from app.routes.platform import router as platform_router
 from app.routes.genre import router as genre_router
+from app.routes.title import router as title_router
 from app.routes.title_genre import router as title_genre_router
 from app.routes.title_platform import router as title_platform_router
-
-from app.routes.title import router as title_router
 from app.routes.search import router as search_router
-app = FastAPI(title="OTT Content Aggregator API")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Create database tables when the application starts
+    Base.metadata.create_all(bind=engine)
+    yield
+
+
+app = FastAPI(
+    title="OTT Content Aggregator API",
+    lifespan=lifespan
+)
+
+# Register API routers
 app.include_router(platform_router)
 app.include_router(title_router)
 app.include_router(genre_router)
 app.include_router(title_genre_router)
 app.include_router(title_platform_router)
 app.include_router(search_router)
-
-
-
-@app.on_event("startup")
-def create_tables():
-    Base.metadata.create_all(bind=engine)
 
 
 @app.get("/")
