@@ -139,3 +139,58 @@ def test_get_my_profile(client, monkeypatch):
     assert response.status_code == 200
     assert response.json()["username"] == "testuser"
     assert response.json()["email"] == "test@example.com"
+
+def test_profile_without_token(client):
+    response = client.get("/auth/me")
+
+    assert response.status_code == 401
+    assert response.json()["detail"] == "Not authenticated"
+
+
+def test_profile_with_invalid_token(client):
+    response = client.get(
+        "/auth/me",
+        headers={"Authorization": "Bearer invalid-token"}
+    )
+
+    assert response.status_code == 401
+    assert response.json()["detail"] == "Invalid or expired token"
+    
+    
+def test_register_invalid_email(client):
+    response = client.post(
+        "/auth/register",
+        json={
+            "username": "testuser",
+            "email": "invalid-email",
+            "password": "password123"
+        }
+    )
+
+    assert response.status_code == 422
+
+
+def test_register_short_password(client):
+    response = client.post(
+        "/auth/register",
+        json={
+            "username": "testuser",
+            "email": "test@example.com",
+            "password": "123"
+        }
+    )
+
+    assert response.status_code == 422
+
+
+def test_register_short_username(client):
+    response = client.post(
+        "/auth/register",
+        json={
+            "username": "ab",
+            "email": "test@example.com",
+            "password": "password123"
+        }
+    )
+
+    assert response.status_code == 422
