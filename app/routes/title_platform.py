@@ -1,5 +1,5 @@
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Path
 from sqlalchemy.orm import Session
 
 from app.database.connection import get_db
@@ -14,8 +14,8 @@ router = APIRouter(
 
 @router.post("/{title_id}/platforms/{platform_id}")
 def add_platform(
-    title_id: int,
-    platform_id: int,
+    title_id: int = Path(..., gt=0),
+    platform_id: int = Path(..., gt=0),
     db: Session = Depends(get_db)
 ):
     status, platform = title_platform_service.add_platform_to_title(
@@ -42,7 +42,7 @@ def add_platform(
 
 @router.get("/{title_id}/platforms", response_model=list[PlatformResponse])
 def get_platforms_for_title(
-    title_id: int,
+    title_id: int = Path(..., gt=0),
     db: Session = Depends(get_db)
 ):
     platforms = title_platform_service.get_title_platforms(db, title_id)
@@ -55,8 +55,8 @@ def get_platforms_for_title(
 
 @router.delete("/{title_id}/platforms/{platform_id}")
 def remove_platform(
-    title_id: int,
-    platform_id: int,
+    title_id: int = Path(..., gt=0),
+    platform_id: int = Path(..., gt=0),
     db: Session = Depends(get_db)
 ):
     status = title_platform_service.remove_platform_from_title(

@@ -1,4 +1,5 @@
-from fastapi import APIRouter, Depends, HTTPException
+
+from fastapi import APIRouter, Depends, HTTPException, Path
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
@@ -37,7 +38,7 @@ def get_genres(db: Session = Depends(get_db)):
 
 @router.get("/{genre_id}", response_model=GenreResponse)
 def get_genre(
-    genre_id: int,
+    genre_id: int = Path(..., gt=0),
     db: Session = Depends(get_db)
 ):
     genre = genre_service.get_genre(db, genre_id)
@@ -53,8 +54,8 @@ def get_genre(
 
 @router.put("/{genre_id}", response_model=GenreResponse)
 def update_genre(
-    genre_id: int,
     genre: GenreCreate,
+    genre_id: int = Path(..., gt=0),
     db: Session = Depends(get_db)
 ):
     try:
@@ -82,7 +83,7 @@ def update_genre(
 
 @router.delete("/{genre_id}")
 def delete_genre(
-    genre_id: int,
+    genre_id: int = Path(..., gt=0),
     db: Session = Depends(get_db)
 ):
     deleted_genre = genre_service.delete_genre(

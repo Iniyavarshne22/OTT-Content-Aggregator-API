@@ -1,5 +1,5 @@
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Path
 from sqlalchemy.orm import Session
 
 from app.database.connection import get_db
@@ -14,8 +14,8 @@ router = APIRouter(
 
 @router.post("/{title_id}/genres/{genre_id}")
 def add_genre(
-    title_id: int,
-    genre_id: int,
+    title_id: int = Path(..., gt=0),
+    genre_id: int = Path(..., gt=0),
     db: Session = Depends(get_db)
 ):
     status, genre = title_genre_service.add_genre_to_title(
@@ -42,7 +42,7 @@ def add_genre(
 
 @router.get("/{title_id}/genres", response_model=list[GenreResponse])
 def get_genres_for_title(
-    title_id: int,
+    title_id: int = Path(..., gt=0),
     db: Session = Depends(get_db)
 ):
     genres = title_genre_service.get_title_genres(db, title_id)
@@ -55,8 +55,8 @@ def get_genres_for_title(
 
 @router.delete("/{title_id}/genres/{genre_id}")
 def remove_genre(
-    title_id: int,
-    genre_id: int,
+    title_id: int = Path(..., gt=0),
+    genre_id: int = Path(..., gt=0),
     db: Session = Depends(get_db)
 ):
     status = title_genre_service.remove_genre_from_title(
