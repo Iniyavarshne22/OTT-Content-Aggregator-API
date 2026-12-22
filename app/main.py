@@ -17,6 +17,7 @@ from app.routes.title import router as title_router
 from app.routes.title_genre import router as title_genre_router
 from app.routes.title_platform import router as title_platform_router
 from app.routes.search import router as search_router
+from app.auth.router import router as auth_router
 
 
 @asynccontextmanager
@@ -38,6 +39,7 @@ app.include_router(platform_router)
 app.include_router(genre_router)
 app.include_router(title_genre_router)
 app.include_router(title_platform_router)
+app.include_router(auth_router)
 
 
 @app.get("/")
