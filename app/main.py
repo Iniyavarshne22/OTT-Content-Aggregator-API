@@ -32,12 +32,12 @@ app = FastAPI(
 )
 
 # Register API routers
-app.include_router(platform_router)
+app.include_router(search_router)
 app.include_router(title_router)
+app.include_router(platform_router)
 app.include_router(genre_router)
 app.include_router(title_genre_router)
 app.include_router(title_platform_router)
-app.include_router(search_router)
 
 
 @app.get("/")
