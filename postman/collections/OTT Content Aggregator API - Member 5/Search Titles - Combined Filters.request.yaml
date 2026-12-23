@@ -1,0 +1,10 @@
+$kind: http-request
+description: ""
+url: http://127.0.0.1:8002/titles/search?name=Inception&genre=Action&year=2010&platform=Netflix
+method: GET
+queryParams:
+  name: Inception
+  genre: Action
+  year: "2010"
+  platform: Netflix
+order: 8000

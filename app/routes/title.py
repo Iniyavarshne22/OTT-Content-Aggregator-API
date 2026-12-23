@@ -1,9 +1,11 @@
+
 from fastapi import APIRouter, Depends, HTTPException, Path, status
 from sqlalchemy.orm import Session
 
 from app.database.connection import get_db
 from app.schemas.title import TitleCreate, TitleResponse, TitleUpdate
 from app.services import title_service
+
 
 router = APIRouter(
     prefix="/titles",
@@ -65,11 +67,13 @@ def get_title(
     db: Session = Depends(get_db),
 ):
     title = title_service.get_title(db, title_id)
+
     if title is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Title not found",
         )
+
     return title
 
 
@@ -95,12 +99,18 @@ def update_title(
     ),
     db: Session = Depends(get_db),
 ):
-    updated_title = title_service.update_title(db, title_id, title)
+    updated_title = title_service.update_title(
+        db,
+        title_id,
+        title,
+    )
+
     if updated_title is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Title not found",
         )
+
     return updated_title
 
 
@@ -125,11 +135,12 @@ def delete_title(
     ),
     db: Session = Depends(get_db),
 ):
-
     deleted = title_service.delete_title(db, title_id)
+
     if not deleted:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Title not found",
         )
+
     return {"message": "Title deleted successfully"}
