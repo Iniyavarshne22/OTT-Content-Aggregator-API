@@ -1,0 +1,10 @@
+$kind: http-request
+description: ""
+url: http://127.0.0.1:8002/titles/search?name=Inception
+method: GET
+queryParams:
+  - key: name
+    value: Inception
+    disabled: false
+    description: ""
+order: 4000

@@ -6,6 +6,7 @@ sqlalchemy
 psycopg2-binary
 python-dotenv
 pydantic
+<<<<<<< HEAD
 
 # Authentication dependencies
 passlib[bcrypt]==1.7.4
@@ -17,3 +18,8 @@ email-validator
 pytest
 pytest-cov
 httpx
+=======
+python-jose[cryptography]
+passlib[bcrypt]
+email-validator
+>>>>>>> origin/main
