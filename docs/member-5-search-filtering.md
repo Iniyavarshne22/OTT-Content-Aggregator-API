@@ -1,28 +1,30 @@
-
 # Member 5 – Search and Filtering Developer
 
 ## Development Status
 
-Implemented and tested.
+**Implemented, tested, and integrated.**
 
-The search and filtering API has been implemented using FastAPI and SQLAlchemy.
+The Search and Filtering API has been implemented using FastAPI, SQLAlchemy, and PostgreSQL.
 
 ### Completed Functionalities
 
-- Case-insensitive title search.
+- Case-insensitive partial title search.
 - Genre filtering.
-- Release year filtering.
+- Release-year filtering.
 - OTT platform filtering.
 - Combined multiple filters.
-- SQLAlchemy query optimization using selectinload().
-- API testing using cURL and Postman.
+- SQLAlchemy query optimization using `selectinload()`.
+- Dynamic query construction using SQLAlchemy `select()`.
+- API testing using Swagger UI, cURL, and Postman.
 - Automated API route testing using pytest.
+- PostgreSQL integration verification.
+- API router integration with the main application.
 
 GitHub branch: `member-5-search-filtering`
 
 ## API Testing
 
-The search and filtering API was tested successfully using cURL and Postman.
+The search and filtering API was tested successfully using PostgreSQL.
 
 The following manual test cases were completed:
 
@@ -34,12 +36,46 @@ The following manual test cases were completed:
 6. Search with no matching results.
 7. Search without query parameters.
 8. Invalid release-year input validation.
+9. Valid but unmatched release year.
 
-All valid requests returned HTTP 200 responses with expected results. Invalid year input returned HTTP 422 validation error.
+Results:
+
+- Valid matching requests returned HTTP 200 with expected results.
+- No matching records returned an empty JSON array (`[]`) with HTTP 200.
+- Invalid year input returned HTTP 422 validation error.
+- PostgreSQL connection was verified successfully.
+
+## SQLAlchemy Query Optimization
+
+The search service uses:
+
+- SQLAlchemy `select()` for query construction.
+- `selectinload()` for loading genre and platform relationships.
+- Relationship `.any()` for genre and platform filtering.
+- Conditional filters to support combined search criteria.
+- `order_by(Title.name)` for alphabetical ordering.
+
+These techniques help avoid unnecessary relationship-loading queries.
+
+## PostgreSQL Index and Query Analysis
+
+The following database tables and indexes were inspected:
+
+- `titles`
+- `genres`
+- `platforms`
+- `title_genres`
+- `title_platforms`
+
+The PostgreSQL execution plan for a partial title search was examined using `EXPLAIN ANALYZE`.
+
+A sequential scan was observed for the current small dataset, which is reasonable at this scale.
+
+Potential future improvements include pagination and PostgreSQL trigram indexes for large-scale partial text searches.
 
 ## Automated Testing
 
-Automated tests were created in:
+Automated tests are available in:
 
 `tests/test_search.py`
 
@@ -71,8 +107,24 @@ Results:
 
 **Total: 25 passed, 0 failed.**
 
+Two dependency deprecation warnings were reported. They did not affect test execution.
+
+## API Integration
+
+The following routers were verified in Swagger UI:
+
+- Search and Filtering
+- Movie and TV Show Management
+- Platform Management
+- Genre Management
+- Movie–Genre Associations
+- Movie–Platform Associations
+- Authentication
+
 ## GitHub
+
+Repository: https://github.com/Iniyavarshne22/OTT-Content-Aggregator-API
 
 Branch: `member-5-search-filtering`
 
-All completed changes will be committed and pushed to the Member 5 branch.
+The completed Member 5 implementation and automated search tests have been pushed to the Member 5 branch. Any subsequent documentation updates will be committed and pushed to the same branch.
